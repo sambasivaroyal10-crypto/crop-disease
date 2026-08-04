@@ -1,0 +1,6 @@
+{
+  "name": "AI Crop Disease Detection",
+  "description": "Deep learning agricultural computer vision application for leaf disease detection, treatment recommendations, AI model diagnostics, and analytics.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

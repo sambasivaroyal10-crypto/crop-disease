@@ -1,0 +1,350 @@
+import { CropCategory, DiseaseInfo } from "../types";
+
+export const SUPPORTED_CROPS: CropCategory[] = [
+  {
+    id: "tomato",
+    name: "Tomato",
+    scientificName: "Solanum lycopersicum",
+    iconName: "Apple",
+    description: "Highly sensitive solanaceous crop prone to fungal early blight, late blight, and mosaic viruses.",
+    commonDiseasesCount: 5,
+    sampleImages: [
+      {
+        id: "sample-tom-1",
+        title: "Tomato Early Blight",
+        diseaseName: "Tomato Early Blight (Alternaria solani)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1592417817098-8f3d6eb16431?auto=format&fit=crop&q=80&w=600",
+      },
+      {
+        id: "sample-tom-2",
+        title: "Healthy Tomato Leaf",
+        diseaseName: "Healthy Tomato Leaf",
+        isHealthy: true,
+        url: "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "potato",
+    name: "Potato",
+    scientificName: "Solanum tuberosum",
+    iconName: "Sprout",
+    description: "Staple tuber crop susceptible to devestating Phytophthora late blight and bacterial wilt.",
+    commonDiseasesCount: 4,
+    sampleImages: [
+      {
+        id: "sample-pot-1",
+        title: "Potato Late Blight",
+        diseaseName: "Potato Late Blight (Phytophthora infestans)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=600",
+      },
+      {
+        id: "sample-pot-2",
+        title: "Healthy Potato Foliage",
+        diseaseName: "Healthy Potato Leaf",
+        isHealthy: true,
+        url: "https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "corn",
+    name: "Corn",
+    scientificName: "Zea mays",
+    iconName: "Wheat",
+    description: "Cereal grain vulnerable to Common Rust, Northern Corn Leaf Blight, and Gray Leaf Spot.",
+    commonDiseasesCount: 4,
+    sampleImages: [
+      {
+        id: "sample-corn-1",
+        title: "Corn Common Rust",
+        diseaseName: "Corn Common Rust (Puccinia sorghi)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1535242208474-9a2793260ca8?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "apple",
+    name: "Apple",
+    scientificName: "Malus domestica",
+    iconName: "Cherry",
+    description: "Temperated fruit crop prone to Apple Scab, Cedar Apple Rust, and Black Rot fungal spots.",
+    commonDiseasesCount: 3,
+    sampleImages: [
+      {
+        id: "sample-app-1",
+        title: "Apple Scab Leaf",
+        diseaseName: "Apple Scab (Venturia inaequalis)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "grape",
+    name: "Grape",
+    scientificName: "Vitis vinifera",
+    iconName: "Grape",
+    description: "Vineyard crop highly affected by Black Rot, Downy Mildew, and Esca leaf blight.",
+    commonDiseasesCount: 4,
+    sampleImages: [
+      {
+        id: "sample-grp-1",
+        title: "Grape Black Rot",
+        diseaseName: "Grape Black Rot (Guignardia bidwellii)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "pepper",
+    name: "Pepper",
+    scientificName: "Capsicum annuum",
+    iconName: "Flame",
+    description: "Solanaceous pepper vulnerable to Bacterial Spot, Cercospora spot, and Mosaic virus.",
+    commonDiseasesCount: 3,
+    sampleImages: [
+      {
+        id: "sample-pep-1",
+        title: "Pepper Bacterial Spot",
+        diseaseName: "Pepper Bacterial Spot (Xanthomonas)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "rice",
+    name: "Rice",
+    scientificName: "Oryza sativa",
+    iconName: "Sprout",
+    description: "Global staple grain affected by Rice Blast, Brown Spot, and Bacterial Leaf Blight.",
+    commonDiseasesCount: 3,
+    sampleImages: [
+      {
+        id: "sample-rice-1",
+        title: "Rice Brown Spot",
+        diseaseName: "Rice Brown Spot (Bipolaris oryzae)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+  {
+    id: "wheat",
+    name: "Wheat",
+    scientificName: "Triticum aestivum",
+    iconName: "Wheat",
+    description: "Vital cereal crop susceptible to Stripe Rust, Leaf Rust, and Septoria leaf blotch.",
+    commonDiseasesCount: 3,
+    sampleImages: [
+      {
+        id: "sample-wht-1",
+        title: "Wheat Stripe Rust",
+        diseaseName: "Wheat Stripe Rust (Puccinia striiformis)",
+        isHealthy: false,
+        url: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&q=80&w=600",
+      },
+    ],
+  },
+];
+
+export const DISEASE_DATABASE: DiseaseInfo[] = [
+  {
+    id: "dis-tom-eb",
+    crop: "Tomato",
+    name: "Tomato Early Blight",
+    scientificName: "Alternaria solani",
+    pathogenType: "Fungus",
+    severity: "High",
+    favorableConditions: "Temperature between 24°C - 29°C with high relative humidity and prolonged leaf wetness (> 10 hours).",
+    yieldLossPotential: "30% - 70% in untreated crops",
+    symptoms: [
+      "Target-like dark brown concentric rings on lower leaves",
+      "Yellow chlorotic halo surrounding necrotic spots",
+      "Defoliation progressing upward from lower canopy",
+      "Sunscald risk on exposed ripening fruit",
+    ],
+    chemicalPesticides: [
+      "Chlorothalonil 75% WP @ 2.0g/liter water",
+      "Mancozeb 75% WP @ 2.5g/liter water",
+      "Azoxystrobin 23% SC @ 1.0ml/liter water",
+    ],
+    organicTreatments: [
+      "Foliar spray of 5% Neem Seed Kernel Extract (NSKE)",
+      "Baking soda solution (1 tbsp sodium bicarbonate + 1 tsp soap/gallon water)",
+      "Copper hydroxide / Liquid copper soap bio-fungicide",
+    ],
+    fertilizerSuggestions: [
+      "Apply Calcium Nitrate to reinforce leaf epidermal cell walls",
+      "Maintain 1:2 Nitrogen to Potassium ratio during fruit development",
+    ],
+    preventiveTechniques: [
+      "Practice 3-year crop rotation with non-solanaceous plants",
+      "Mulch soil base with clean straw to prevent soil-splash infection",
+      "Utilize drip line irrigation instead of overhead sprinklers",
+      "Prune bottom leaves up to 30 cm from ground level",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1592417817098-8f3d6eb16431?auto=format&fit=crop&q=80&w=600",
+  },
+  {
+    id: "dis-tom-lb",
+    crop: "Tomato",
+    name: "Tomato Late Blight",
+    scientificName: "Phytophthora infestans",
+    pathogenType: "Fungus",
+    severity: "High",
+    favorableConditions: "Cool, moist weather (15°C - 22°C) with fog, dew, or heavy rainfall.",
+    yieldLossPotential: "Up to 100% within days if unchecked",
+    symptoms: [
+      "Irregular dark water-soaked pale spots on leaves",
+      "White moldy mildew growth on underside of leaves in humid conditions",
+      "Rapid wilting and browning of stems and foliage",
+      "Firm brown greasy rot on green fruit",
+    ],
+    chemicalPesticides: [
+      "Cymoxanil 8% + Mancozeb 64% WP @ 2.0g/L",
+      "Dimethomorph 50% WP @ 1.0g/L",
+      "Copper Oxychloride 50% WP @ 3.0g/L",
+    ],
+    organicTreatments: [
+      "Bordeaux Mixture (1% copper sulfate + hydrated lime)",
+      "Trichoderma harzianum bio-agent soil drench",
+    ],
+    fertilizerSuggestions: [
+      "Potassium Silicate foliar boost to harden plant leaf cuticle",
+    ],
+    preventiveTechniques: [
+      "Plant resistant cultivars (e.g., Mountain Magic, Defiant PHR)",
+      "Destroy infected plant debris immediately upon detection",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=600",
+  },
+  {
+    id: "dis-pot-lb",
+    crop: "Potato",
+    name: "Potato Late Blight",
+    scientificName: "Phytophthora infestans",
+    pathogenType: "Fungus",
+    severity: "High",
+    favorableConditions: "Temperatures 10°C - 24°C with continuous humidity above 90%.",
+    yieldLossPotential: "50% - 100% crop collapse",
+    symptoms: [
+      "Dark purple-black leaf margins with yellow halos",
+      "White sporulation ring under leaf during early morning moisture",
+      "Tuber decay with reddish-brown dry rot beneath skin",
+    ],
+    chemicalPesticides: [
+      "Metalaxyl-M + Mancozeb @ 2.5g/L",
+      "Fluopicolide + Propamocarb SC",
+    ],
+    organicTreatments: [
+      "Copper soap fungicide spray",
+      "Garlic oil emulsion foliar barrier spray",
+    ],
+    fertilizerSuggestions: [
+      "Avoid excessive quick-release nitrogen side-dressing",
+    ],
+    preventiveTechniques: [
+      "Plant certified disease-free seed tubers",
+      "Hill up soil around potato stems to shield tubers from falling spores",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&q=80&w=600",
+  },
+  {
+    id: "dis-corn-cr",
+    crop: "Corn",
+    name: "Corn Common Rust",
+    scientificName: "Puccinia sorghi",
+    pathogenType: "Fungus",
+    severity: "Medium",
+    favorableConditions: "Cool temperatures (16°C - 25°C) with 6+ hours of leaf moisture.",
+    yieldLossPotential: "10% - 30% yield reduction",
+    symptoms: [
+      "Cinnamon-brown oval pustules on both upper and lower leaf surfaces",
+      "Pustules turn dark black as plant matures (teliospores)",
+      "Premature leaf senescence in heavy infections",
+    ],
+    chemicalPesticides: [
+      "Propiconazole 25% EC @ 1.0ml/L",
+      "Tebuconazole 25.9% EC @ 1.2ml/L",
+    ],
+    organicTreatments: [
+      "Sulfur WP 80% @ 3.0g/L",
+      "Compost tea extract spray",
+    ],
+    fertilizerSuggestions: [
+      "Maintain adequate soil Potassium levels to reduce rust susceptibility",
+    ],
+    preventiveTechniques: [
+      "Select rust-resistant hybrid seed varieties",
+      "Plant early in the season to avoid peak spore migration window",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1535242208474-9a2793260ca8?auto=format&fit=crop&q=80&w=600",
+  },
+  {
+    id: "dis-app-sc",
+    crop: "Apple",
+    name: "Apple Scab",
+    scientificName: "Venturia inaequalis",
+    pathogenType: "Fungus",
+    severity: "Medium",
+    favorableConditions: "Wet spring weather with temperatures between 13°C - 24°C.",
+    yieldLossPotential: "Commercial fruit unmarketability up to 80%",
+    symptoms: [
+      "Olive-green velvety spots on leaves turning brown and corky",
+      "Fruit scabs with cracked, distorted skin",
+      "Early leaf leaf yellowing and drop",
+    ],
+    chemicalPesticides: [
+      "Captan 50% WP @ 2.5g/L",
+      "Myclobutanil 10% WP",
+    ],
+    organicTreatments: [
+      "Liquid lime sulfur winter spray",
+      "Potassium bicarbonate foliar spray",
+    ],
+    fertilizerSuggestions: [
+      "Fall application of 5% urea spray on orchard floor to decompose leaf litter",
+    ],
+    preventiveTechniques: [
+      "Prune tree canopy for maximal sunlight penetration and rapid drying",
+      "Rake and destroy fallen leaves autumn cleanup",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&q=80&w=600",
+  },
+  {
+    id: "dis-grp-br",
+    crop: "Grape",
+    name: "Grape Black Rot",
+    scientificName: "Guignardia bidwellii",
+    pathogenType: "Fungus",
+    severity: "High",
+    favorableConditions: "Warm, wet weather (21°C - 32°C) during grape bloom and early fruit set.",
+    yieldLossPotential: "Up to 100% crop loss in humid vineyards",
+    symptoms: [
+      "Small reddish-brown circular spots on leaves with tiny black fruiting bodies",
+      "Infected berries shrivel into hard, black mummified raisins",
+    ],
+    chemicalPesticides: [
+      "Mancozeb @ 2.5g/L or Myclobutanil",
+      "Boscalid + Pyraclostrobin",
+    ],
+    organicTreatments: [
+      "Copper hydroxide spray applied pre-bloom",
+      "Neem oil + emulsifier solution",
+    ],
+    fertilizerSuggestions: [
+      "Avoid excessive nitrogen which causes dense shading canopy",
+    ],
+    preventiveTechniques: [
+      "Remove all mummified berries during winter pruning",
+      "Maintain open canopy wire trellis training for airflow",
+    ],
+    imageUrl: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&q=80&w=600",
+  },
+];
